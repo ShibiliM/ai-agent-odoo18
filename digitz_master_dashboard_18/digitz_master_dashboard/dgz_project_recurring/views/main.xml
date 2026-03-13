@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="recursion_process" model="ir.ui.view">
+        <field name="name">project recursion</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='tag_ids']" position="after">
+    <field name="recursion"/>
+    <field name="recursion_period" invisible="recursion == False"/>
+    <field name="next_recurrence_time" readonly="1" invisible="recursion == False"/>
+</xpath>
+
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+.checkin-badge{
+ background-color: #28a745;
+ color: white;
+ height: 15px;
+ padding: 2px 4px;
+ border: 0;
+ font-size: 11px;
+ display: inline-block;
+ margin-top: -9px;
+ }
+
+ .warning-badge{
+ background-color: #28a745;
+ color: white;
+ height: 15px;
+ padding: 2px 4px;
+ border: 0;
+ font-size: 11px;
+ display: inline-block;
+ margin-top: -9px;
+ }
+

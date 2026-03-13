@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="paperformat_feedback" model="report.paperformat">
+        <field name="name">Feedback</field>
+        <field name="default" eval="False"/>
+        <field name="disable_shrinking" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+   <record id="action_feedback_report" model="ir.actions.report">
+    <field name="name">Feedback</field>
+    <field name="model">employee.feedback</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">dgz_emp_feedback.feedback_report_template</field>
+    <field name="report_file">dgz_emp_feedback.feedback_report_template</field>
+    <field name="binding_model_id" ref="model_employee_feedback"/>
+    <field name="binding_type">report</field>
+    <field name="paperformat_id" ref="paperformat_feedback"/>
+</record>
+
+
+
+
+
+</odoo>
+

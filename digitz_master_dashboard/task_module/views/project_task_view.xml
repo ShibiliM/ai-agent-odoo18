@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_task_form_inherited" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.done_info</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="before">
+                <field name="sequence_number" readonly="1"/>
+
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="done_by" invisible="is_stage_done != True"/>
+                <field name="is_stage_done" invisible="1"/>
+
+                <field name="done_date" invisible="is_stage_done != True"/>
+                <field name="team_lead"/>
+                <field name="leader_can_change" invisible="1"/>
+
+            </xpath>
+            <xpath expr="//field[@name='date_deadline']" position="replace">
+
+                <field name="date_deadline" readonly="not leader_can_change"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="view_task_tree_inherited" model="ir.ui.view">
+        <field name="name">project.task.tree.inherit.done_info</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="is_stage_done" invisible="1"/>
+                <field name="done_by" optional="hide" invisible="is_stage_done != True"/>
+                <field name="done_date" optional="hide" invisible="is_stage_done != True"/>
+                <field name="days_difference" optional="hide" invisible="is_stage_done != True"/>
+                <field name="create_date" optional="hide"/>
+                <field name="plain_deadline" string="Dead Line" optional="hide"/>
+                <field name="team_lead" string="Team Lead" optional="hide"/>
+
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_timesheet_tree_inherited_new" model="ir.ui.view">
+        <field name="name">timesheet.tree.inherit.new</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="hr_timesheet.view_task_form2_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='timesheet_ids']/list" position="inside">
+                <field name="to_approved" optional="show" readonly="user_can_approve == False"/>
+                <field name="user_can_approve" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_timesheet_tree_inherited" model="ir.ui.view">
+        <field name="name">timesheet.tree.inherit.</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="to_approved" optional="show" readonly="lead_can_approve == False"/>
+                <field name="team_lead_id" optional="hide"/>
+                <field name="lead_can_approve" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+<record id="view_timesheet_tree_search_inherited" model="ir.ui.view">
+    <field name="name">timesheet.tree.search.inherit</field>
+    <field name="model">account.analytic.line</field>
+    <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_my_timesheet_search"/>
+    <field name="arch" type="xml">
+
+        <xpath expr="//search/group" position="inside">
+            <filter string="Team Lead"
+                    name="team_lead_id"
+                    context="{'group_by': 'team_lead_id'}"/>
+        </xpath>
+
+    </field>
+</record>    <!--        <record id="view_task_kanban_inherited" model="ir.ui.view">-->
+    <!--            <field name="name">project.task.kanban.inherit.deadline</field>-->
+    <!--            <field name="model">project.task</field>-->
+    <!--            <field name="inherit_id" ref="project.view_task_kanban"/>-->
+    <!--            <field name="arch" type="xml">-->
+    <!--                <xpath expr="//field[@name='date_deadline']" position="replace">-->
+    <!--                    <div class="o_kanban_record_subtitle text-muted">-->
+    <!--                        <span>Deadline:</span>-->
+    <!--                        <strong>-->
+    <!--                            <field name="date_deadline"/>-->
+    <!--                        </strong>-->
+    <!--                    </div>-->
+    <!--                </xpath>-->
+    <!--            </field>-->
+    <!--        </record>-->
+    <record id="view_task_kanban_inherit_deadline" model="ir.ui.view">
+        <field name="name">project.task.kanban.quickcreate.deadline</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.quick_create_task_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="date_deadline" required="True"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

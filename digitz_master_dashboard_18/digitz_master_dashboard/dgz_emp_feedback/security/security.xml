@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record model="ir.module.category" id="hr_operation_accesss">
+        <field name="name">HR?</field>
+    </record>
+
+    <record id="hr_complimentary_user" model="res.groups">
+        <field name="name">Employee</field>
+        <field name="category_id" ref="dgz_emp_feedback.hr_operation_accesss"/>
+     </record>
+
+    <record id="hr_complimentary" model="res.groups">
+        <field name="name">Human Resource</field>
+        <field name="category_id" ref="dgz_emp_feedback.hr_operation_accesss"/>
+        <field name="implied_ids" eval="[(4,ref('dgz_emp_feedback.hr_complimentary_user'))]"/>
+    </record>
+
+
+</odoo>

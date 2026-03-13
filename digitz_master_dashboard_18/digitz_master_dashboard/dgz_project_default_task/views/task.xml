@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_inheried" model="ir.ui.view">
+        <field name="name">project.project.inheited</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+    <field name="team_lead"
+           widget="many2one_avatar_user"
+           readonly="active == False"
+           domain="[('share', '=', False)]"/>
+</xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="days_left"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="project_project_tree_inheried" model="ir.ui.view">
+        <field name="name">project.project.tree.inheited</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="days_left"/>
+                <field name="team_lead" optional="hide"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <!--    <record id="view_task_tree_inherit_multi_edit" model="ir.ui.view">-->
+    <!--        <field name="name">project.task.tree.multi_edit</field>-->
+    <!--        <field name="model">project.task</field>-->
+    <!--        <field name="inherit_id" ref="project.view_task_tree2"/> &lt;!&ndash; Refers to the original tree view &ndash;&gt;-->
+    <!--        <field name="arch" type="xml">-->
+    <!--             <xpath expr="//tree" position="attributes">-->
+    <!--                <attribute name="editable">top</attribute>  &lt;!&ndash; Make the tree editable if needed &ndash;&gt;-->
+    <!--&lt;!&ndash;                <attribute name="multi_edit">1</attribute>&ndash;&gt;-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--    Report Function in Expense -->
+    <record id="action_expense_request_report" model="ir.actions.report">
+        <field name="name">Expense Report</field>
+        <field name="model">assets.assigned</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">assets_management.report_expense_report_details</field>
+        <field name="report_file">assets_management.report_expense_report_details</field>
+        <field name="binding_model_id" ref="assets_management.model_assets_assigned"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

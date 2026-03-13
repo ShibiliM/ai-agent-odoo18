@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Action for Asset Management -->
+        <record id="action_assigned_management" model="ir.actions.act_window">
+            <field name="name">Asset Management</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">assets.assigned</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <!-- Only Requested Assets -->
+        <record id="action_assigned_management_request" model="ir.actions.act_window">
+            <field name="name">Asset Requests</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">assets.assigned</field>
+            <field name="domain">[('status', '=', 'request')]</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Only Approved (Checked Out) Assets -->
+        <record id="action_assigned_management_checkout" model="ir.actions.act_window">
+            <field name="name">Asset Approved</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">assets.assigned</field>
+            <field name="domain">[('status', '=', 'checked_out')]</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Form View for Assets Assigned -->
+        <record id="view_form_assets_assigned" model="ir.ui.view">
+            <field name="name">assets.assigned.form</field>
+            <field name="model">assets.assigned</field>
+            <field name="arch" type="xml">
+                <form string="Assets Assigned">
+                    <header>
+                        <field name="status" widget="statusbar"/>
+                        <button name="check_out_mail" string="Approve" type="object" class="btn btn-danger"
+                                invisible="check_in == True or request_boolian == False"
+                                groups="assets_management.assets_management_access_admin"/>
+                        <button name="check_in_mail" string="Return" type="object" class="btn btn-success"
+                                invisible="check_in == False or check_out == True"
+                                groups="assets_management.assets_management_access_admin"/>
+                        <button name="pending" string="Pending" type="object" class="btn btn-primary"
+                                invisible="check_in == False or check_out == False"/>
+                        <button name="request" string="Request" type="object" class="btn btn-primary"
+                                invisible="request_boolian == True"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="seq" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="check_out" invisible="1"/>
+                                <field name="check_in" invisible="1"/>
+                                <field name="name" placeholder="Select client"/>
+                                <!--                                <field name="location" invisible="1"/>-->
+                                <label for="delivery_location" string="Delivery Location" class="delivery_label"/>
+                                <field name="delivery_location" widget="url" nolabel="1"
+                                       placeholder="Enter delivery location"/>
+                                <field name="location_dest_id" placeholder="Select warehouse location"/>
+                                <field name="delivery_location_normalized" invisible="1"/>
+                                <field name="asset_manager" placeholder="Select asset manager"/>
+                                <field name="user_id" placeholder="Select salesperson"/>
+                            </group>
+                            <group>
+                                <field name="assigned_date" placeholder="Assigned date"/>
+                                <field name="expected_return_date" placeholder="Enter expected return date"/>
+                                <field name="due_payment_reminder" widget="boolean_toggle"/>
+                                <field name="request_boolian" string="checkin boolian" widget="boolean_toggle"
+                                       invisible="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Assigned Products">
+                                <field name="assignment_line_ids">
+                                    <list editable="bottom">
+                                        <field name="product_id" placeholder="Select product"/>
+                                        <!--                                        <field name="optional_product_ids" widget="many2many_tags"/>-->
+                                        <field name="quantity" placeholder="Enter quantity"/>
+                                        <field name="condition" placeholder="select product condition"/>
+                                        <field name="assigned_date"/>
+                                        <field name="return_date"
+                                               attrs="{'readonly':[('parent.status', '!=', 'checked_out')]}"/>
+                                    </list>
+                                </field>
+                                <field name="comments" nolabel="1" placeholder="Comments/Notes"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                    <!--                    <div class="oe_chatter">-->
+                    <!--                        <field name="message_ids" widget="mail_thread"/>-->
+                    <!--                        <field name="activity_ids" widget="mail_activity"/>-->
+                    <!--                    </div>-->
+                </form>
+            </field>
+        </record>
+
+        <!-- list View for Assets Assigned -->
+        <record model="ir.ui.view" id="view_list_assigned">
+            <field name="name">assets.assigned.list</field>
+            <field name="model">assets.assigned</field>
+            <field name="arch" type="xml">
+                <list string="Assets Assigned">
+                    <field name="name"/>
+                    <field name="assigned_date"/>
+                    <!--                    <field name="location"/>-->
+                    <field name="expected_return_date"/>
+                    <field name="status" decoration-warning="status == 'pending'"
+                           decoration-success="status == 'checked_in'" decoration-danger="status == 'checked_out'"
+                           widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_assets_assigned_model_search" model="ir.ui.view">
+            <field name="name">assets.assigned.search</field>
+            <field name="model">assets.assigned</field>
+            <field name="arch" type="xml">
+                <search>
+                    <!-- Filters for specific fields -->
+                    <filter string="Return Today" name="today"
+                            domain="[('expected_return_date', '&gt;', (context_today() - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Pending" name="filter_pending" domain="[('status', '=', 'pending')]"/>
+                    <filter string="Checked Out" name="filter_checked_out" domain="[('status', '=', 'checked_out')]"/>
+                    <filter string="Checked In" name="filter_checked_in" domain="[('status', '=', 'checked_in')]"/>
+                    <!--                     Group by options -->
+                    <group expand="1" string="Group By">
+                        <filter string="Responsible person" name="group_by_asset_manager"
+                                context="{'group_by': 'asset_manager'}"/>
+                        <filter string="States" name="group_by_status" context="{'group_by': 'status'}"/>
+                        <filter string="Locations" name="group_by_locations"
+                                context="{'group_by': 'delivery_location_normalized'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View (new in Odoo 18: uses <list> instead of <tree>) -->
+        <record id="view_list_demo_book" model="ir.ui.view">
+            <field name="name">demo.book.list</field>
+            <field name="model">demo.book</field>
+            <field name="arch" type="xml">
+                <list string="Books">
+                    <field name="name"/>
+                    <field name="author"/>
+                    <field name="price"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_form_demo_book" model="ir.ui.view">
+            <field name="name">demo.book.form</field>
+            <field name="model">demo.book</field>
+            <field name="arch" type="xml">
+                <form string="Book Form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="author"/>
+                            <field name="price"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="action_demo_book" model="ir.actions.act_window">
+            <field name="name">Books</field>
+            <field name="res_model">demo.book</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menu for Books -->
+        <menuitem id="menu_demo_root" name="Demo Books"/>
+        <menuitem id="menu_demo_book"
+                  name="Books"
+                  parent="menu_demo_root"
+                  action="action_demo_book"/>
+    </data>
+</odoo>

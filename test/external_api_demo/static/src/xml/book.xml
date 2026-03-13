@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="books_list_view" name="Books List View">
+    <t t-call="web.layout">
+      <div class="container mt16">
+        <h1>Books List</h1>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <t t-foreach="books" t-as="book">
+              <tr>
+                <td><t t-esc="book['name']"/></td>
+                <td><t t-esc="book['author'] or 'N/A'"/></td>
+                <td><t t-esc="book['price']"/></td>
+              </tr>
+            </t>
+          </tbody>
+        </table>
+
+        <h2 class="mt32">Add New Book</h2>
+        <form t-att-action="'/api/books'" method="post">
+          <div class="form-group">
+            <label for="name">Title</label>
+            <input required="required" class="form-control" type="text" name="name" placeholder="Book Title"/>
+          </div>
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input class="form-control" type="text" name="author" placeholder="Author Name"/>
+          </div>
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input class="form-control" type="number" step="0.01" name="price" placeholder="Price"/>
+          </div>
+          <button type="submit" class="btn btn-primary mt16">Add Book</button>
+        </form>
+      </div>
+    </t>
+  </template>
+
+  <!-- Controller to render the above template -->
+  <template id="books_page_controller" inherit_id="web.layout">
+    <xpath expr="//div[@id='content']" position="replace">
+      <t t-call="external_api_demo.books_list_view"/>
+    </xpath>
+  </template>
+</odoo>

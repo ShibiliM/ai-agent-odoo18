@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_task_search_with_department" model="ir.ui.view">
+            <field name="name">project.task.search.department</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_search_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='user']" position="after">
+                    <filter string="Department" name="groupby_department" context="{'group_by': 'department_name'}"/>
+                    <filter string="Hide Done, Cancelled, and Hold Projects"
+                            name="filter_task_status"
+                            domain="[('project_id.stage_id.name', 'not in', ['Done','DONE', 'Cancelled','CANCELLED','CANCELED','Canceled', 'Hold','HOLD'])]"/>
+
+                </xpath>
+                <xpath expr="//field[@name='tag_ids']" position="replace">
+                    <field name="tag_names" string="Tags"/>
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <!-- Inherit the original project.task form view -->
+        <record id="view_task_form_inherited" model="ir.ui.view">
+            <field name="name">project.task.form.inherited</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <!-- Add 'tag_ids' field into the form view, where you want it -->
+                <xpath expr="//group//field[@name='tag_ids']" position="replace">
+                    <field name="tag_ids" widget="many2many_tags" options="{'no_create': True}" />
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <!-- Extend the existing project.task tree view -->
+        <record id="view_tasks_tree_inherit" model="ir.ui.view">
+            <field name="name">project.task.tree.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+                <!-- Modify the date_deadline field -->
+                <xpath expr="//field[@name='date_deadline']" position="replace">
+                    <!-- Set the field to optional="show" -->
+                    <field name="date_deadline" widget="remaining_days"
+                           attrs="{'invisible': [('is_closed', '=', True)]}"/>
+                    <!-- Keep the widget and attrs intact -->
+                </xpath>
+                <xpath expr="//field[@name='milestone_id']" position="replace">
+                </xpath>
+                <xpath expr="//field[@name='user_ids']" position="replace">
+                    <field name="user_ids" widget="many2many_tags_avatar"/>
+
+                </xpath>
+
+
+                <xpath expr="//field[@name='activity_ids']" position="replace">
+                </xpath>
+                <xpath expr="//field[@name='kanban_state']" position="replace">
+                </xpath>
+                <xpath expr="//field[@name='project_id']" position="after">
+                    <field name="department_name"/>
+
+                </xpath>
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="deadline_color" string="Deadline Color" invisible="1"/>
+
+                </xpath>
+                <xpath expr="//tree" position="inside">
+                    <!-- Add sorting logic -->
+                    <field name="deadline_color_order" string="Deadline Status Order" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='stage_id']" position="replace">
+                    <field name="stage_id" widget="badge" decoration-success="deadline_color_order == 4"
+                           decoration-info="deadline_color_order == 3" decoration-danger="deadline_color_order == 1"
+                           decoration-warning=" deadline_color_order == 2"/>
+
+                </xpath>
+
+            </field>
+        </record>
+
+
+
+
+
+    </data>
+</odoo>

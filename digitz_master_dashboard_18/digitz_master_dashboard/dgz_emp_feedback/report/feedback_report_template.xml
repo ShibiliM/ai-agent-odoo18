@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template id="weblearns_layout">
+        <div class="header" style="margin-left:-40px ;">
+             <img src="dgz_emp_feedback/static/images/digitz_footer.jpeg" style="width:1300px;margin-left:-20px;"/>
+
+        </div>
+        <div class="article o_report_layout_standard">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer o_standard_footer">
+            <img src="dgz_emp_feedback/static/images/digitz_footer.jpeg" style="width:1300px;margin-left:-20px;"/>
+
+        </div>
+    </template>
+
+
+    <template id="feedback_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="dgz_emp_feedback.weblearns_layout">
+                    <div class="page">
+                        <!-- Header Section -->
+                        <div style="background-color: #FF8C42; padding: 20px; text-align: center; color: white;width:830px;margin-left:35px;">
+                            <h2>Employee Feedback Form</h2>
+                        </div>
+
+
+
+
+                        <!-- Feedback Form -->
+                        <div style="margin: 20px;">
+                            <table style="width: 800px;border-collapse: collapse;margin-left:33px;">
+                                <tr>
+                                    <td style="padding: 10px; background-color: #f2f2f2;">
+                                        <strong>Employee Name:</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ccc;">
+                                        <t t-esc="doc.employee_id.name"/>
+                                    </td>
+                                </tr>
+
+                                 <tr>
+                                    <td style="padding: 10px; background-color: #f2f2f2;">
+                                        <strong>Department Name:</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ccc;">
+                                        <t t-esc="doc.employee_id.department_id.name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 10px; background-color: #f2f2f2;">
+                                        <strong>Project Name:</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ccc;">
+                                        <t t-esc="doc.project_name.name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 10px; background-color: #f2f2f2;">
+                                        <strong>Feedback:</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ccc;">
+                                        <t t-esc="doc.feedback_rating"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 10px; background-color: #f2f2f2;">
+                                        <strong>Feedback Description</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ccc;">
+                                        <t t-esc="doc.feedback_description"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Footer -->
+                        <p style="text-align: center; font-weight: bold; margin-top: 20px;">
+                        Thankyou
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

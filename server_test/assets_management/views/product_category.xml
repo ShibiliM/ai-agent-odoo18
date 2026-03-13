@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_asset_category_management" model="ir.actions.act_window">
+            <field name="name">Product Category</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">asset.category</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <record model="ir.ui.view" id="view_list_asset_category">
+            <field name="name">asset.category.list</field>
+            <field name="model">asset.category</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+    </data>
+</odoo>

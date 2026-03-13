@@ -1,0 +1,76 @@
+<odoo>
+    <data>
+
+        <record id="attendance_reminder_email_template" model="mail.template">
+            <field name="name">Attendance Reminder Email</field>
+            <field name="model_id" ref="hr_attendance.model_hr_employee"/>
+            <field name="email_from">{{ user.email}}</field>
+            <field name="email_to">{{ object.work_email }}</field>
+            <field name="subject">Reminder: Please Check In</field>
+            <field name="body_html" type="html">
+                <div style="font-family: Arial, sans-serif; font-size: 18px; line-height: 1.6; color: #333333;">
+                    <p style="margin: 0; padding: 0;">
+                        Dear  <t t-out="object.name"/>,
+                    </p>
+                    <br/>
+                    <p style="margin: 0; padding: 0;">
+                        This is a friendly reminder that you have not checked in for your shift today. Please make sure to check in as soon as possible.
+                    </p>
+                    <br/>
+                    <p style="margin: 0; padding: 0;">
+                        If you have any issues or need assistance, please contact the HR department.
+                    </p>
+                    <br/>
+                    <p style="margin: 0; padding: 0;">
+                        Thank you for your attention to this matter.
+                    </p>
+                    <br/>
+                    <p style="margin: 0; padding: 0;">
+                        Best regards,
+                    </p>
+                    <p style="margin: 0; padding: 0;">
+                        Your Company HR Team
+                    </p>
+                </div>
+            </field>
+        </record>
+
+
+<!--        <record id="late_checkin_alert_email_template_hr" model="mail.template">-->
+<!--            <field name="name">Late Check-in Alert to HR</field>-->
+<!--            <field name="model_id" ref="hr_attendance.model_hr_employee"/>-->
+<!--            <field name="email_from">{{ user.email}}</field>-->
+<!--            <field name="email_to">muhammedshibilm987@gmail.com</field>-->
+<!--            <field name="subject">Alert: Employee Late Check-in</field>-->
+<!--            <field name="body_html" type="html">-->
+<!--                <div style="font-family: Arial, sans-serif; font-size: 18px; line-height: 1.6; color: #333333;">-->
+<!--                    <p style="margin: 0; padding: 0;">-->
+<!--                        Dear HR Team,-->
+<!--                    </p>-->
+<!--                    <br/>-->
+<!--                    <p style="margin: 0; padding: 0;">-->
+<!--                        This is to inform you that the following employee has checked in later than 9:10 AM for three consecutive days:-->
+<!--                    </p>-->
+<!--                    <br/>-->
+<!--                    <p style="margin: 0; padding: 0;">-->
+<!--                        <strong>Employee Name:</strong> <t t-out="object.name"/><br/>-->
+<!--                        <strong>Employee ID:</strong> <t t-out="object.id"/><br/>-->
+<!--                        <strong>Department:</strong> <t t-out="object.department_id.name"/><br/>-->
+<!--                    </p>-->
+<!--                    <br/>-->
+<!--                    <p style="margin: 0; padding: 0;">-->
+<!--                        Please take the necessary actions as per the company policies.-->
+<!--                    </p>-->
+<!--                    <br/>-->
+<!--                    <p style="margin: 0; padding: 0;">-->
+<!--                        Best regards,-->
+<!--                    </p>-->
+<!--                    <p style="margin: 0; padding: 0;">-->
+<!--                        Your Company HR System-->
+<!--                    </p>-->
+<!--                </div>-->
+<!--            </field>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

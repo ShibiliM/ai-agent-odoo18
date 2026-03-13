@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="hr_employee_leave_inherited" model="ir.ui.view">
+            <field name="name">hr.complimentary.leave</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+            <field name="arch" type="xml">
+
+                 <xpath expr="//div[@name='duration_warning']" position="after">
+                    <field name="complimentary_boolean"/>
+<field name="complimentary_reason" invisible="not complimentary_boolean"/>                </xpath>
+            </field>
+        </record>
+
+</odoo>

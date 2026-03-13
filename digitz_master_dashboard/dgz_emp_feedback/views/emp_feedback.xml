@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="hr_employee_feedback_button_inherited" model="ir.ui.view">
+            <field name="name">hr.employee.feedback</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_emp_feedback" type="object"
+                            string="Feedback"
+                            class="oe_stat_button"
+                            icon="fa-comments"
+                            groups="dgz_emp_feedback.hr_complimentary"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="employee_feedback_form" model="ir.ui.view">
+            <field name="name">employee.feedback.form</field>
+            <field name="model">employee.feedback</field>
+            <field name="arch" type="xml">
+                <form string="Feedback View Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="given_by"/>
+                                <field name="project_name"/>
+                                <field name="project_sub_task"/>
+
+                            </group>
+                            <group>
+                                <field name="date"/>
+                                <field name="feedback_type"/>
+<field name="feedback_rating" widget="priority"
+       invisible="feedback_type != 'positive'"/>                                <field name="feedback_description"/>
+                            </group>
+
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+
+                </form>
+            </field>
+        </record>
+
+
+        <record id="emp_feed_back_tree_view" model="ir.ui.view">
+            <field name="name">employee.feedback.tree</field>
+            <field name="model">employee.feedback</field>
+            <field name="arch" type="xml">
+                <list string="Feedback" create="1">
+                    <field name="project_name"/>
+                    <field name="project_sub_task"/>
+                    <field name="feedback_type"/>
+                </list>
+            </field>
+        </record>
+
+
+        <record id="feedback_tree_search_view" model="ir.ui.view">
+            <field name="name">employee.feedback.search</field>
+            <field name="model">employee.feedback</field>
+            <field name="arch" type="xml">
+                <search string="Feedback">
+                    <field name="feedback_type"/>
+                    <filter name="filter_feedback_positive" string="Positive" domain="[('feedback_type','=','positive')]"/>
+                    <filter name="filter_feedback_negative" string="Negative" domain="[('feedback_type','=','negative')]"/>
+                    <group expand="0" string="Group By">
+                        <filter name="feedback_type" string="Feedback Type" context="{'group_by': 'feedback_type'}"/>
+                        <filter name="project_name" string="Project" context="{'group_by': 'project_name'}"/>
+                        <filter name="project_sub_task" string="Sub Task" context="{'group_by': 'project_sub_task'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="action_employee_feedback" model="ir.actions.act_window">
+            <field name="name">Employee Feedback</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">employee.feedback</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{"search_default_group_by_feedback_type":1} </field>
+
+        </record>
+
+
+    </data>
+</odoo>

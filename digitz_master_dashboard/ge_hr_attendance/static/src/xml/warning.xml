@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="WarningIconSystrayDropdown">
+        <div class="SystrayMenuContainer">
+            <div class="o_MessagingMenu dropdown">
+                <div id="warning-dropdown" class="o-dropdown dropdown o_debug_manager o-dropdown--no-caret">
+                    <a class="o_MessagingMenu_toggler dropdown-toggle o-no-caret o-dropdown--narrow" href="#"
+                       title="Late Check Employees" role="button" aria-haspopup="true" aria-expanded="">
+                        <i class="fa fa-exclamation"/> <!-- Changed to a clock icon -->
+                        <span class="badge warning-badge" id="notification_badge"/>
+                    </a>
+                </div>
+                <div id="systray_notif" class="o_MessagingMenu_dropdownMenu o-dropdown-menu"
+                     style="width:270px; top: 40px; right:0; height:225px;">
+                    <div style="padding-top: 10px;">
+                        <div class="systray_notification"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="SystrayWarning">
+        <h3 style="text-align: center; height: 15px;">Late Check-Ins employees</h3>
+        <br/>
+        <t t-foreach="late_attendance_info" t-as="employee">
+            <div class="o_NotificationList_separator flex-shrink-0 w-100 border-bottom"/>
+            <div class="o_NotificationListItem" style="padding-left:5px;" t-att-data-order-id="employee.id">
+                <span style="font-size: larger; font-weight: bold;">
+                    <t t-esc="employee.employee"/>
+                </span>
+                <br/>
+                Late Check-ins:
+                <ul>
+                    <t t-foreach="employee.late_checkin_times" t-as="checkin_time">
+                        <li><t t-esc="checkin_time"/></li>
+                    </t>
+                </ul>
+            </div>
+        </t>
+    </t>
+</templates>

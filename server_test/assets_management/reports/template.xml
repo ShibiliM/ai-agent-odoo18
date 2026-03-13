@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_assets_header_layout">
+        <div class="header">
+            <div class="text-center">
+                <h4>custom header</h4>
+            </div>
+        </div>
+        <div class="article o_report_layout_standard">
+             <t t-out="0"/>
+        </div>
+        <div class="footer o_standard_footer">
+            <div class="text-center">
+                <h4>custom footer</h4>
+            </div>
+
+        </div>
+    </template>
+    <!--    Report Template-->
+    <template id="report_expense_report_details">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="assets_management.report_assets_header_layout">
+
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <h2>Expense Report</h2>
+                        <br></br>
+                        <p>
+                            Name :
+                            <span t-field="docs.user_id.name"/>
+                        </p>
+                        <p>
+                            aserr :
+                            <span t-field="docs.comments"/>
+                        </p>
+                    </div>
+                </t>
+            </t>
+
+        </t>
+    </template>
+</odoo>
+
+
+        <!--<odoo>-->
+        <!--    <template id="report_assets_assignment">-->
+        <!--        <t t-call="web.html_container">-->
+        <!--            <t t-call="web.external_layout">-->
+        <!--                <div class="page">-->
+        <!--                    &lt;!&ndash;                    <style>&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .page {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-family: Arial, sans-serif;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        color: #2A4066;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        padding: 10px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        width: 210mm;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin: 0 auto;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        @font-face {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-family: 'Montserrat';&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        src: url('/assets_management/static/src/fonts/Montserrat-Regular.ttf') format('truetype');&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-weight: 400;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        @font-face {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-family: 'Montserrat';&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        src: url('/assets_management/static/src/fonts/Montserrat-Bold.ttf') format('truetype');&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-weight: 700;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .address-block {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        display: flex;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        justify-content: space-between;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin-bottom: 30px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .address-block p {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin: 0;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-size: 12px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .asset-num {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        color: #F4A261;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-size: 20px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        text-align: left;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        padding: 5px 0;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-weight:bold;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin-bottom: 20px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-family: 'Montserrat', sans-serif;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .details-col {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        width: 48%;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-size: 12px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .details-col p {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin: 0;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .details-col p strong {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        display: inline-block;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        width: 120px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        text-align: right;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin-right: 5px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        h4 {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        color: #2A4066;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-size: 20px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin: 5px 0;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-family: 'Montserrat', sans-serif;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        text-decoration: underline;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-weight: 700;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        display: inline-block;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        padding-bottom: 2px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .table {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        border-collapse: collapse;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        width: 100%;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        background-color: #FFFFFF;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin-top: 5px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .table th, .table td {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        border: 1px solid #E5E7EB;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        padding: 12px;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        text-align: left;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        vertical-align:middle;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .table th {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        background-color: #F4A261;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        color: #FFFFFF;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        font-weight: bold;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        vertical-align:middle;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        .table td {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        vertical-align: middle;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        br {&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        display: block;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        margin: 10px 0;&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        }&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                    </style>&ndash;&gt;-->
+
+        <!--                    <div class="address-block">-->
+        <!--                        <div>-->
+        <!--                            <t t-if="docs.name">-->
+        <!--                                <p>-->
+        <!--                                    <t t-if="docs.name.name">-->
+        <!--                                        <t t-esc="docs.name.name"/>-->
+        <!--                                        <br/>-->
+        <!--                                    </t>-->
+        <!--                                    <t t-if="docs.name.street">-->
+        <!--                                        <t t-esc="docs.name.street"/>-->
+        <!--                                        <br/>-->
+        <!--                                    </t>-->
+        <!--                                    <t t-if="docs.name.street2">-->
+        <!--                                        <t t-esc="docs.name.street2"/>-->
+        <!--                                        <br/>-->
+        <!--                                    </t>-->
+        <!--                                    <t t-if="docs.name.city">-->
+        <!--                                        <t t-esc="docs.name.city"/>-->
+        <!--                                        <t t-if="docs.name.state_id">,-->
+        <!--                                            <t t-esc="docs.name.state_id.name"/>-->
+        <!--                                        </t>-->
+        <!--                                        <br/>-->
+        <!--                                    </t>-->
+        <!--                                    <t t-if="docs.name.zip">-->
+        <!--                                        <t t-esc="docs.name.zip"/>-->
+        <!--                                        <br/>-->
+        <!--                                    </t>-->
+        <!--                                    <t t-if="docs.name.country_id">-->
+        <!--                                        <t t-esc="docs.name.country_id.name"/>-->
+        <!--                                    </t>-->
+        <!--                                </p>-->
+        <!--                            </t>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+
+        <!--                    &lt;!&ndash;                    <t t-if="docs.seq">&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        <div class="asset-num">&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                            <t t-esc="docs.seq"/>&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                        </div>&ndash;&gt;-->
+        <!--                    &lt;!&ndash;                    </t>&ndash;&gt;-->
+
+        <!--                    <div class="oe_structure"/>-->
+
+        <!--                    <h2 class="mt-4">-->
+        <!--                        <span>Assets #</span>-->
+        <!--                        <span t-field="docs.seq"/>-->
+        <!--                    </h2>-->
+
+        <!--                    <div class="row mt-4 mb-4" id="salaesperson">-->
+        <!--                        <div t-if="docs.user_id" class="col-auto col-3 mw-100 mb-2"-->
+        <!--                             name="salaesperson">-->
+        <!--                            <strong>Salesperson:</strong>-->
+        <!--                            <p class="m-0" t-field="docs.user_id.name"/>-->
+        <!--                        </div>-->
+        <!--                        <div t-if="docs.assigned_date" class="col-auto col-3 mw-100 mb-2" name="assigneddate">-->
+        <!--                            <strong >Assigned Date:</strong>-->
+        <!--                            <p class="m-0" t-field="docs.assigned_date" t-options='{"widget": "date"}'/>-->
+        <!--                        </div>-->
+        <!--                        <div t-if="docs.expected_return_date"-->
+        <!--                             class="col-auto col-3 mw-100 mb-2"-->
+        <!--                             name="expectedreturn_date">-->
+        <!--                            <strong>Expected Return:</strong>-->
+        <!--                            <p class="m-0" t-field="docs.expected_return_date"/>-->
+        <!--                        </div>-->
+        <!--                        <div t-if="docs.asset_manager" class="col-auto col-3 mw-100 mb-2">-->
+        <!--                            <strong>Asset Manager:</strong>-->
+        <!--                            <p class="m-0" t-field="docs.asset_manager.name"/>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+
+
+        <!--&lt;!&ndash;                    <div style="font-size: 13px; margin-bottom: 10px;">&ndash;&gt;-->
+
+        <!--&lt;!&ndash;                        &lt;!&ndash; Label Row &ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;                        <div style="width: 100%; margin-bottom: 2px;">&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.user_id">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <strong>Salesperson</strong>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.assigned_date">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <strong>Assigned Date</strong>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.expected_return_date">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <strong>Expected Return</strong>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.asset_manager">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <strong>Asset Manager</strong>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+
+        <!--&lt;!&ndash;                        &lt;!&ndash; Value Row &ndash;&gt;&ndash;&gt;-->
+        <!--&lt;!&ndash;                        <div style="width: 100%;">&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.user_id">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <t t-esc="docs.user_id.name"/>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.assigned_date">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <t t-esc="docs.assigned_date"/>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.expected_return_date">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <t t-esc="docs.expected_return_date"/>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            <div style="display: inline-block; width: 24%;" t-if="docs.asset_manager">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                <t t-esc="docs.asset_manager.name"/>&ndash;&gt;-->
+        <!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+        <!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+
+        <!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+        <!--                    <br/>-->
+        <!--                    <table class="table table-sm table-bordered">-->
+        <!--                        <thead>-->
+        <!--                            <tr>-->
+        <!--                                <th>Product</th>-->
+        <!--                                <th>Quantity</th>-->
+        <!--                                <th>Condition</th>-->
+        <!--                                <th>Assigned Date</th>-->
+        <!--                                <th>Comments</th>-->
+        <!--                            </tr>-->
+        <!--                        </thead>-->
+        <!--                        <tbody>-->
+        <!--                            <t t-foreach="docs.assignment_line_ids" t-as="line">-->
+        <!--                                <tr>-->
+        <!--                                    <td style="vertical-align: middle;">-->
+        <!--                                        <t t-esc="line.product_id.display_name"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="vertical-align: middle;">-->
+        <!--                                        <t t-esc="line.quantity"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="vertical-align: middle;">-->
+        <!--                                        <t t-esc="line.condition"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="vertical-align: middle;">-->
+        <!--                                        <t t-esc="line.assigned_date"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="vertical-align: middle;">-->
+        <!--                                        <t t-esc="line.comments"/>-->
+        <!--                                    </td>-->
+        <!--                                </tr>-->
+        <!--                            </t>-->
+        <!--                        </tbody>-->
+        <!--                    </table>-->
+
+        <!--                    <br/>-->
+        <!--                    <t t-if="docs.comments">-->
+        <!--                        <div style="margin-top: 10px; font-size: 13px; line-height: 1.5;">-->
+        <!--                            <p style="margin: 0 0 4px 0;font-size: 14px;">-->
+        <!--                                <strong>General Comments</strong>-->
+        <!--                            </p>-->
+        <!--                            <div style="-->
+        <!--                                      padding: 6px 10px;-->
+        <!--                                      border-left: 3px solid #999;-->
+        <!--                                      background-color: #f9f9f9;-->
+        <!--                                      white-space: pre-line;-->
+        <!--                                      word-wrap: break-word;-->
+        <!--                                      overflow-wrap: break-word;-->
+        <!--                                      max-width: 100%;-->
+        <!--                                    ">-->
+        <!--                                <t t-esc="docs.comments"/>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </t>-->
+
+        <!--                </div>-->
+        <!--            </t>-->
+        <!--        </t>-->
+        <!--    </template>-->
+        <!--</odoo>-->
